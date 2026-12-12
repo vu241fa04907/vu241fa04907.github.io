@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vinay's interactive developer portfolio" />
+  <title>Vinay | Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: rgba(19, 27, 49, .78);
+      --surface-2: #151f38;
+      --text: #edf2ff;
+      --muted: #a6b1ca;
+      --accent: #7c9cff;
+      --accent-2: #59e1c1;
+      --line: rgba(180, 198, 255, .15);
+      --shadow: 0 18px 55px rgba(0,0,0,.25);
+    }
+    body.light {
+      --bg: #f4f7ff;
+      --surface: rgba(255,255,255,.82);
+      --surface-2: #eaf0ff;
+      --text: #15203a;
+      --muted: #596783;
+      --accent: #4269e8;
+      --accent-2: #078d78;
+      --line: rgba(34, 55, 100, .15);
+      --shadow: 0 18px 55px rgba(40,60,110,.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(91,121,255,.18), transparent 28rem),
+        radial-gradient(circle at 88% 32%, rgba(44,218,188,.12), transparent 26rem),
+        var(--bg);
+      color: var(--text); line-height: 1.65; transition: background .25s, color .25s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .container { width: min(1100px, 90%); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 850; letter-spacing: -.7px; font-size: 1.15rem; }
+    .logo span { color: var(--accent-2); }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent-2); }
+    .icon-btn, .menu-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 12px; padding: 9px 12px; }
+    .menu-btn { display: none; }
+    .hero { min-height: 590px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 45px; padding: 80px 0 70px; }
+    .eyebrow { color: var(--accent-2); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .76rem; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -3px; margin: 17px 0 18px; }
+    .gradient { background: linear-gradient(100deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); max-width: 590px; font-size: 1.08rem; }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 750; border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .primary { color: #081322; background: linear-gradient(110deg, var(--accent), var(--accent-2)); border: 0; }
+    .secondary { background: var(--surface); }
+    .profile-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 27px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .profile-card:before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: var(--accent); filter: blur(85px); opacity: .25; right: -60px; top: -70px; }
+    .avatar { width: 115px; height: 115px; border-radius: 28px; display: grid; place-items: center; font-size: 2.8rem; font-weight: 900; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #081322; margin-bottom: 22px; }
+    .profile-card h2 { font-size: 1.45rem; }
+    .profile-card p { color: var(--muted); font-size: .95rem; margin-top: 5px; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .fact { padding: 13px; border-radius: 14px; background: var(--surface-2); }
+    .fact strong { display: block; font-size: 1.15rem; }
+    .fact small { color: var(--muted); }
+    section { padding: 74px 0; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin-top: 6px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel, .project, .skill-card, .contact-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+    .panel p { color: var(--muted); }
+    .highlight-list { display: grid; gap: 13px; }
+    .highlight { display: flex; gap: 12px; align-items: flex-start; }
+    .dot { width: 10px; height: 10px; background: var(--accent-2); border-radius: 50%; margin-top: 8px; flex: 0 0 auto; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .skill-card { padding: 19px; }
+    .skill-card h3 { margin-bottom: 6px; font-size: 1rem; }
+    .skill-card p { color: var(--muted); font-size: .9rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 235px; transition: transform .2s, border-color .2s; }
+    .project:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .project-icon { width: 42px; height: 42px; display: grid; place-items: center; background: var(--surface-2); border-radius: 13px; font-size: 1.25rem; }
+    .tag { color: var(--accent-2); font-size: .78rem; font-weight: 750; }
+    .project h3 { margin: 17px 0 7px; font-size: 1.18rem; }
+    .project p { color: var(--muted); font-size: .92rem; flex: 1; }
+    .tech { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .tech span { font-size: .73rem; padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
+    .timeline { border-left: 2px solid var(--line); margin-left: 8px; padding-left: 25px; display: grid; gap: 22px; }
+    .timeline-item { position: relative; }
+    .timeline-item:before { content: ""; position: absolute; left: -33px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 5px var(--bg); }
+    .timeline-item p { color: var(--muted); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+    .contact-card p { color: var(--muted); }
+    .contact-links { display: grid; gap: 12px; margin-top: 20px; }
+    .contact-links a { color: var(--accent-2); overflow-wrap: anywhere; }
+    form { display: grid; gap: 12px; }
+    input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; color: var(--text); background: var(--surface-2); outline: none; font: inherit; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 120px; resize: vertical; }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .88rem; }
+    .back-top { position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px; border: 0; border-radius: 14px; background: var(--accent); color: #081322; font-size: 1.2rem; display: none; box-shadow: var(--shadow); }
+    .back-top.show { display: block; }
+    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(15px); opacity: 0; pointer-events: none; background: var(--surface-2); border: 1px solid var(--line); padding: 11px 16px; border-radius: 12px; transition: .25s; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 65px; }
+      .profile-card { max-width: 480px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .menu-btn { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 5%; background: var(--bg); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .nav-actions { display: flex; gap: 8px; }
+      .about-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      h1 { letter-spacing: -2px; }
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="logo" href="#home">Vinay<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
+        <button class="menu-btn" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science Student · Aspiring Developer</div>
+        <h1>Hi, I'm <span class="gradient">Vinay.</span><br />I build things for the web.</h1>
+        <p>I enjoy turning ideas into useful digital experiences. I'm exploring web development, Python, machine learning and computer vision—one project at a time.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work ↗</a>
+          <a class="btn secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="avatar">V.</div>
+        <h2>Vinay</h2>
+        <p>Student developer · Curious learner · Creator</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>Web</strong><small>HTML · CSS · JS</small></div>
+          <div class="fact"><strong>Python</strong><small>Data & ML</small></div>
+          <div class="fact"><strong>Build</strong><small>Learn by doing</small></div>
+          <div class="fact"><strong>Create</strong><small>VinayCreatvLens</small></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>Curiosity drives my work.</h2><p>Learning, experimenting and building practical solutions.</p></div>
+        <div class="about-grid">
+          <div class="panel"><p>I'm a Computer Science student interested in software development and emerging technologies. I like understanding how things work, writing code, and improving my projects through practice. My current learning journey includes frontend development, Python programming, machine learning and computer vision.</p></div>
+          <div class="panel highlight-list">
+            <div class="highlight"><span class="dot"></span><div><strong>Problem solving</strong><p>Breaking problems into clear, manageable steps.</p></div></div>
+            <div class="highlight"><span class="dot"></span><div><strong>Continuous learning</strong><p>Practising concepts through labs and mini-projects.</p></div></div>
+            <div class="highlight"><span class="dot"></span><div><strong>Creative side</strong><p>Exploring cricket, travel, gaming and content creation.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What I'm learning</div><h2>Skills & technologies</h2><p>A growing toolkit that I keep improving with hands-on practice.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3>🌐 Frontend</h3><p>HTML5, CSS3, JavaScript, responsive layouts</p></article>
+          <article class="skill-card"><h3>🐍 Programming</h3><p>Python, problem solving, basic data structures</p></article>
+          <article class="skill-card"><h3>📊 Data & ML</h3><p>NumPy, Pandas, Matplotlib, scikit-learn</p></article>
+          <article class="skill-card"><h3>👁️ Computer Vision</h3><p>OpenCV, image processing, object detection concepts</p></article>
+          <article class="skill-card"><h3>🗄️ Tools</h3><p>Git, GitHub, Google Colab, VS Code</p></article>
+          <article class="skill-card"><h3>🚀 Deployment</h3><p>Learning app hosting and deployment workflows</p></article>
+          <article class="skill-card"><h3>🧠 Core CS</h3><p>Computer networks, algorithms, databases</p></article>
+          <article class="skill-card"><h3>🎨 Creative</h3><p>Digital content, visual storytelling and design</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Selected work</div><h2>Projects I'm building</h2><p>Some coursework and personal projects from my learning journey.</p></div>
+        <div class="projects-grid">
+          <article class="project">
+            <div class="project-top"><span class="project-icon">🛍️</span><span class="tag">Machine Learning</span></div>
+            <h3>E-Commerce Customer Analytics</h3>
+            <p>Analysing customer behaviour and building a purchase prediction model using browsing activity, cart value and purchase history.</p>
+            <div class="tech"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>Random Forest</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon">🧭</span><span class="tag">Web Application</span></div>
+            <h3>Learning Path Generator</h3>
+            <p>A learning assistant concept that creates structured study paths and enriches them with useful learning resources.</p>
+            <div class="tech"><span>Python</span><span>Flask</span><span>YouTube API</span><span>Web</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon">🗂️</span><span class="tag">Full Stack</span></div>
+            <h3>Task Manager</h3>
+            <p>A task management application focused on organising tasks and practising backend development and deployment.</p>
+            <div class="tech"><span>Django</span><span>Python</span><span>HTML</span><span>CSS</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><span class="project-icon">📷</span><span class="tag">Computer Vision</span></div>
+            <h3>Image Processing Experiments</h3>
+            <p>Hands-on experiments with edge detection, document perspective correction, feature detection and object detection.</p>
+            <div class="tech"><span>OpenCV</span><span>Python</span><span>YOLO</span><span>Colab</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">My journey</div><h2>Learning in progress</h2><p>Every experiment is a step forward.</p></div>
+        <div class="panel timeline">
+          <div class="timeline-item"><strong>Computer Science studies</strong><p>Building foundations in programming, algorithms, networks and software development.</p></div>
+          <div class="timeline-item"><strong>Hands-on projects</strong><p>Applying classroom concepts through Python, machine learning and computer vision assignments.</p></div>
+          <div class="timeline-item"><strong>Growing as a developer</strong><p>Practising frontend development, GitHub workflows and deploying projects online.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Have an idea? Let's talk.</h2><p>I'm open to learning opportunities, collaborations and interesting projects.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Contact details</h3><p>Replace the sample links below with your real contact details before publishing.</p>
+            <div class="contact-links">
+              <a href="mailto:your.email@example.com">✉ your.email@example.com</a>
+              <a href="https://github.com/" target="_blank" rel="noreferrer">⌘ GitHub profile</a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">in LinkedIn profile</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <form id="contactForm">
+              <input type="text" id="name" placeholder="Your name" required />
+              <input type="email" id="email" placeholder="Your email" required />
+              <textarea id="message" placeholder="Write your message..." required></textarea>
+              <button class="btn primary" type="submit">Prepare email ↗</button>
+              <small style="color:var(--muted)">This opens your email app with the message filled in. No data is stored.</small>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> Vinay. Designed & built with HTML, CSS and JavaScript.</div></footer>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status">Message prepared!</div>
+
+  <script>
+    const body = document.body;
+    const themeToggle = document.getElementById('themeToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const backTop = document.getElementById('backTop');
+    const toast = document.getElementById('toast');
+
+    // Restore the visitor's theme preference.
+    if (localStorage.getItem('portfolio-theme') === 'light') body.classList.add('light');
+    themeToggle.textContent = body.classList.contains('light') ? '☾' : '☼';
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('light');
+      const light = body.classList.contains('light');
+      localStorage.setItem('portfolio-theme', light ? 'light' : 'dark');
+      themeToggle.textContent = light ? '☾' : '☼';
+    });
+
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    window.addEventListener('scroll', () => {
+      backTop.classList.toggle('show', window.scrollY > 450);
+    });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const bodyText = encodeURIComponent(`Hi Vinay,\n\n${message}\n\nFrom: ${name}\nEmail: ${email}`);
+      // Replace this address with your own email address.
+      window.location.href = `mailto:your.email@example.com?subject=${subject}&body=${bodyText}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    });
+  </script>
+</body>
+</html>
